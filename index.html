@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativa Avanzada de LLMs | T&A</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES Y ESTILOS GLOBALES --- */
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent-primary: #58a6ff;
+            --accent-secondary: #a371f7;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- ENCABEZADO Y NAVEGACIÓN --- */
+        header {
+            background-color: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        /* --- LOGO MEJORADO --- */
+        .logo {
+            font-size: 1.9rem; /* Un poco más grande */
+            font-weight: 800; /* Más audaz */
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: transform 0.3s ease, text-shadow 0.3s ease;
+            display: inline-block; /* Para que la transformación funcione */
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px) scale(1.02);
+            text-shadow: 0 0 10px rgba(88, 166, 255, 0.3); /* Sombra sutil al pasar el ratón */
+        }
+
+        .logo .logo-T {
+            color: var(--text-primary);
+            font-weight: 800;
+        }
+
+        .logo .logo-amp {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700; /* Asegura que el '&' sea grueso */
+            padding: 0 3px; /* Espaciado alrededor del ampersand */
+        }
+
+        .logo .logo-A {
+            color: var(--text-primary);
+            font-weight: 800;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a.active, nav a:hover {
+            color: var(--text-primary);
+        }
+        
+        nav a.active::after, nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* --- SECCIONES Y CONTENIDO --- */
+        main section {
+            display: none;
+            padding: 60px 0;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        main section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px var(--shadow-color);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        /* --- SECCIÓN INICIO --- */
+        #inicio .hero {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        #inicio .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        #inicio .hero .gradient-text {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #inicio .hero p {
+            font-size: 1.25rem;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+        }
+
+        /* --- SECCIÓN COSTOS --- */
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .calculator-intro-text {
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .calculator-intro-text strong {
+            color: var(--text-primary);
+        }
+
+        .calculator-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding-top: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2), 0 0 10px rgba(88, 166, 255, 0.1);
+            background-color: #11151b;
+        }
+
+        #cost-result {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a202c, #10141a);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+        }
+        
+        #cost-result h4 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        #total-cost {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: 1px;
+            word-wrap: break-word;
+            margin-bottom: 15px;
+        }
+        
+        #cost-breakdown {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            max-width: 95%;
+            margin: 0 auto;
+        }
+        
+        /* --- SECCIÓN CONTEXTO --- */
+        .context-comparison .model-context {
+            text-align: center;
+        }
+        .context-comparison .model-context .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+        .context-comparison .model-context .model-name {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* --- SECCIÓN COMPARATIVA --- */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 20px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background-color: #1c232e;
+            font-size: 1.1rem;
+            color: var(--accent-primary);
+        }
+        
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+        }
+        
+        /* --- MODAL DE CONFIGURACIÓN --- */
+        #settings-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 26px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 15px var(--shadow-color);
+            transition: transform 0.4s ease, box-shadow 0.3s ease;
+        }
+        
+        #settings-btn:hover {
+            transform: rotate(120deg) scale(1.1);
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-content pre {
+            background-color: var(--bg-dark);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#inicio" class="logo">
+                <span class="logo-T">T</span><span class="logo-amp">&</span><span class="logo-A">A</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#costos" class="nav-link">Costos</a></li>
+                    <li><a href="#contexto" class="nav-link">Contexto</a></li>
+                    <li><a href="#comparativa" class="nav-link">Comparativa</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="inicio" class="active">
+            <div class="hero">
+                <h1>Análisis de <span class="gradient-text">Modelos LLM</span></h1>
+                <p>Explora una comparativa detallada de costos, capacidades y ventanas de contexto de los modelos de IA más potentes del mercado: GPT-4o, Gemini 1.5 Pro y Claude 3 Opus.</p>
+            </div>
+             <div class="grid">
+                <div class="card">
+                    <h3>Costos por API</h3>
+                    <p>Entiende el modelo de precios basado en tokens y utiliza nuestra calculadora para estimar tus gastos operativos.</p>
+                </div>
+                <div class="card">
+                    <h3>Ventana de Contexto</h3>
+                    <p>Descubre la importancia de la "memoria" del modelo y cómo su límite impacta en la coherencia y calidad de las respuestas.</p>
+                </div>
+                 <div class="card">
+                    <h3>Comparativa de Capacidades</h3>
+                    <p>Analiza una tabla comparativa que resume las fortalezas y debilidades de cada modelo para elegir el ideal para tu proyecto.</p>
+                 </div>
+            </div>
+        </section>
+
+        <section id="costos">
+            <h2>Calculadora de Costos por API</h2>
+            <div class="card">
+                <div class="calculator-container">
+                    <div>
+                        <h3>Estima tus Gastos</h3>
+                        <p class="calculator-intro-text">
+                            Esta herramienta interactiva simula los costos por API. Los <strong>tokens de entrada</strong> (tu prompt) y <strong>tokens de salida</strong> (la respuesta del modelo) se tarifican de forma diferente. Ajusta los valores para ver cómo varían los costos por una <strong>sola llamada</strong> (establece 'Peticiones Mensuales' en 1) o para una <strong>estimación mensual</strong>.
+                        </p>
+                        <div class="calculator-inputs">
+                            <div class="form-group full-width">
+                                <label for="model-select">Modelo de IA</label>
+                                <select id="model-select">
+                                    <option value="gpt4o">GPT-4o</option>
+                                    <option value="gemini15pro">Gemini 1.5 Pro</option>
+                                    <option value="claude3opus">Claude 3 Opus</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-tokens">Tokens de Entrada</label>
+                                <input type="number" id="input-tokens" value="2000" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="output-tokens">Tokens de Salida</label>
+                                <input type="number" id="output-tokens" value="500" min="0">
+                            </div>
+                             <div class="form-group full-width">
+                                <label for="requests">Peticiones Mensuales</label>
+                                <input type="number" id="requests" value="10000" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="cost-result">
+                        <h4>Costo Mensual Estimado (USD)</h4>
+                        <p id="total-cost">$0.00</p>
+                        <p id="cost-breakdown">Ingresa valores para ver el desglose.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contexto">
+            <h2>Ventana de Contexto</h2>
+             <div class="card" style="margin-bottom: 30px;">
+                <h3>¿Qué es y por qué es importante?</h3>
+                <p>La ventana de contexto es la cantidad máxima de información (tokens) que un modelo puede procesar en una sola interacción. Una ventana más grande permite al modelo mantener conversaciones más largas y coherentes, analizar documentos completos y recordar detalles del inicio de una conversación.</p>
+             </div>
+             
+             <div class="grid context-comparison">
+                 <div class="card model-context">
+                     <div class="value">128K</div>
+                     <div class="model-name">GPT-4o</div>
+                     <p>Equivalente a unas 96,000 palabras, ideal para la mayoría de aplicaciones complejas.</p>
+                 </div>
+                 <div class="card model-context">
+                     <div class="value">200K</div>
+                     <div class="model-name">Claude 3 Opus</div>
+                     <p>Capaz de procesar cerca de 150,000 palabras, perfecto para análisis de documentos extensos.</p>
+                 </div>
+                 <div class="card model-context">
+                     <div class="value">1M</div>
+                     <div class="model-name">Gemini 1.5 Pro</div>
+                     <p>Una ventana masiva de 1 millón de tokens, ideal para analizar bases de código o libros enteros.</p>
+                 </div>
+             </div>
+        </section>
+
+        <section id="comparativa">
+            <h2>Tabla Comparativa</h2>
+            <div class="card table-container">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>GPT-4o (OpenAI)</th>
+                            <th>Gemini 1.5 Pro (Google)</th>
+                            <th>Claude 3 Opus (Anthropic)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Razonamiento</strong></td>
+                            <td>Excelente en lógica, código y tareas creativas.</td>
+                            <td>Muy potente en análisis de contextos largos y complejos.</td>
+                            <td>Rendimiento líder en tareas de razonamiento avanzado y lógica.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multimodalidad</strong></td>
+                            <td>Nativo y muy rápido (audio, imagen, video).</td>
+                            <td>Capacidades de vanguardia en análisis de video y audio.</td>
+                            <td>Excelente en análisis de imágenes y documentos, pero no genera imágenes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Velocidad</strong></td>
+                            <td>Optimizado para interacciones en tiempo real. Muy rápido.</td>
+                            <td>Balanceado entre velocidad y calidad.</td>
+                            <td>Generalmente más lento, priorizando la exhaustividad de la respuesta.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Control de Formato</strong></td>
+                            <td>Muy fiable para generar salidas estructuradas como JSON.</td>
+                            <td>Fuerte control de salida, con modos específicos para formatos.</td>
+                            <td>Superior en seguir instrucciones complejas y formatos detallados.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ventana de Contexto</strong></td>
+                            <td>128,000 tokens.</td>
+                            <td>Hasta 1,000,000 tokens.</td>
+                            <td>200,000 tokens.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024-2025 T&A. Todos los derechos reservados. Página generada con asistencia de IA.</p>
+        </div>
+    </footer>
+    
+    <button id="settings-btn" title="Ver Prompt Usado">⚙️</button>
+
+    <div class="modal-overlay" id="prompt-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-modal">&times;</button>
+            <h2>Prompt de Generación</h2>
+            <p>Este es el prompt que se utilizó para generar el contenido y la estructura de esta página web:</p>
+            <pre>
+Resume la siguiente informacion. 
+Realiza una pagina web profesional en donde se explique la siguiente información de las IA (ChatGPT, Gemini, Claude)  
+1. Costos:  
+Explica cómo funciona la tarifa por tokens de entrada y salida (precio por cada 1.000 tokens).  
+Da un ejemplo de cálculo de costo por una llamada y una estimación mensual con N peticiones.  
+Menciona brevemente otros costos posibles: embeddings (para RAG), fine-tuning y uso de herramientas.  
+Incluye la fórmula general del costo:  
+costo = (tokens_entrada * precio_in_1k / 1000) + (tokens_salida * precio_out_1k / 1000)  
+
+2. Ventana de contexto  
+Define qué es (límite total de tokens que el modelo puede ver en entrada + salida).  
+Explica el impacto práctico: truncamiento, degradación de calidad cerca del límite, y estrategias comunes (RAG, resúmenes, chunking).  
+Compara con ejemplos de capacidad aproximada de texto en 4K, 128K y 200K tokens (regla: 700–800 palabras ≈ 1.000 tokens).  
+3. Diferencias entre modelos  
+Compara capacidades clave: razonamiento, idiomas, multimodalidad, velocidad, control de formato (ej. JSON) y uso de herramientas.  
+Incluye diferencias en la ventana de contexto y comportamiento cuando se alcanza el límite.  
+Presenta esta información en una tabla comparativa simple.  
+
+
+DISEÑO PAGINA  
+1. Debe ser una pagina web interactiva y profesional  
+2. Debe tener una pagina de inicio en donde se muestre que es una comparativa de LLM  
+3. Debe tener colores agradables a la vista y usar el tipo de fuente poppins  
+4. Debe estar desarrollada en HTML,CSS y JAVASCRIPT (que todo este en el mismo archivo HTML)  
+5. Debe tener secciones separadas dependiendo la info de cada IA (No todo debe estar en la pagina de inicio)  
+6. Organiza lo de la formula lo mejor posible  
+7. Has un apartado como configuración (Que tengaubn icono de tuerca) en donde pongas de manera bonita este prompt, el cual fue usado para la realización de esta pagina.
+            </pre>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- NAVEGACIÓN ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    sections.forEach(sec => sec.classList.remove('active'));
+                    link.classList.add('active');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // --- CALCULADORA DE COSTOS ---
+            const modelSelect = document.getElementById('model-select');
+            const requestsInput = document.getElementById('requests');
+            const inputTokensInput = document.getElementById('input-tokens');
+            const outputTokensInput = document.getElementById('output-tokens');
+            const totalCostDisplay = document.getElementById('total-cost');
+            const costBreakdownDisplay = document.getElementById('cost-breakdown');
+            
+            // Precios en USD por 1 MILLÓN de tokens
+            const prices = {
+                gpt4o: { in: 5.00, out: 15.00 },
+                gemini15pro: { in: 3.50, out: 10.50 },
+                claude3opus: { in: 15.00, out: 75.00 }
+            };
+
+            function calculateCost() {
+                const model = modelSelect.value;
+                const numRequests = parseFloat(requestsInput.value) || 0;
+                const inputTokens = parseFloat(inputTokensInput.value) || 0;
+                const outputTokens = parseFloat(outputTokensInput.value) || 0;
+
+                const priceInPerMillion = prices[model].in;
+                const priceOutPerMillion = prices[model].out;
+
+                const costPerRequest = 
+                    (inputTokens * priceInPerMillion / 1000000) + 
+                    (outputTokens * priceOutPerMillion / 1000000);
+                
+                const totalCost = costPerRequest * numRequests;
+
+                // Actualizar el costo total
+                totalCostDisplay.textContent = `$${totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+                // Actualizar la explicación
+                if (totalCost > 0) {
+                    const totalInputTokens = numRequests * inputTokens;
+                    const totalOutputTokens = numRequests * outputTokens;
+                    const modelName = modelSelect.options[modelSelect.selectedIndex].text;
+                    
+                    costBreakdownDisplay.innerHTML = `Este estimado se basa en procesar <strong>${totalInputTokens.toLocaleString('en-US')}</strong> tokens de entrada y <strong>${totalOutputTokens.toLocaleString('en-US')}</strong> de salida al mes con el modelo <strong>${modelName}</strong>.`;
+                } else {
+                    costBreakdownDisplay.textContent = 'Ingresa valores para ver el desglose.';
+                }
+            }
+            
+            // Añadir event listener a todos los inputs para calcular en tiempo real
+            [modelSelect, requestsInput, inputTokensInput, outputTokensInput].forEach(element => {
+                element.addEventListener('input', calculateCost);
+            });
+            
+            // Cálculo inicial al cargar la página
+            calculateCost(); 
+
+            // --- MODAL DE CONFIGURACIÓN ---
+            const settingsBtn = document.getElementById('settings-btn');
+            const modal = document.getElementById('prompt-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            settingsBtn.addEventListener('click', () => modal.classList.add('active'));
+            closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
